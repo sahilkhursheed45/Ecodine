@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>EcoDine Khadniyar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #fff5e6; 
+    }
+
+    header {
+      background: #ff4d4d;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .hero {
+      position: relative;
+      height: 450px;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') no-repeat center/cover;
+    }
+
+    .hero h1 { font-size: 55px; margin: 0; text-shadow: 3px 3px 10px rgba(0,0,0,0.7); }
+    .hero p { font-size: 26px; margin: 15px 0 0; }
+
+    .heading {
+      padding: 25px;
+      text-align: center;
+      background-color: chocolate;
+    }
+
+    #navbar {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    #navbar li { padding: 0px 20px; }
+    #navbar li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 24px;
+    }
+    #navbar li a.active { color: #ffd700; }
+
+    /* SLIDING BAR */
+    .sliding-bar {
+      width: 100%;
+      background-color: #4a1e02;
+      color: white;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 15px 0;
+      font-weight: bold;
+    }
+    .sliding-content {
+      display: inline-block;
+      padding-left: 100%;
+      animation: slide 25s linear infinite;
+    }
+    @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+    .sliding-content span { padding: 0 50px; font-size: 22px; }
+
+    /* FULL IMAGE FOOD CARDS */
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 60px 20px;
+      background-color: chocolate;
+    }
+
+    .food {
+      position: relative; /* Essential for overlaying text */
+      width: 350px;
+      height: 450px; /* Fixed height for consistency */
+      border-radius: 20px;
+      overflow: hidden; /* Clips the image corners */
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end; /* Pushes text to the bottom */
+      transition: transform 0.3s;
+    }
+
+    .food:hover { transform: translateY(-10px); }
+
+    /* THE BACKGROUND IMAGE */
+    .food img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    /* THE DARK OVERLAY (Makes text readable) */
+    .food::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 10%, rgba(0,0,0,0.2) 60%);
+      z-index: 2;
+    }
+
+    /* THE TEXT CONTENT */
+    .food-content {
+      position: relative;
+      z-index: 3; /* Places text above image and overlay */
+      padding: 25px;
+      text-align: center;
+      color: white; /* White text for contrast */
+    }
+
+    .food h3 {
+      font-size: 30px;
+      margin: 0 0 10px 0;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+    }
+
+    .food p {
+      font-size: 16px;
+      line-height: 1.4;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    }
+
+    .order-btn {
+      padding: 12px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+      display: block;
+      transition: background 0.3s;
+    }
+    .order-btn:hover { background: #218838; }
+
+    /* FOOTER */
+    .footer-banner {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4') no-repeat center/cover;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .footer-banner h2 { font-size: 45px; margin: 0; }
+    .cta-btn {
+      margin-top: 25px;
+      display: inline-block;
+      padding: 15px 35px;
+      border: 3px solid white;
+      color: white;
+      text-decoration: none;
+      border-radius: 40px;
+      font-weight: bold;
+      font-size: 22px;
+      transition: 0.3s;
+    }
+    .cta-btn:hover { background: white; color: black; }
+  </style>
+</head>
+
+<body>
+
+<header>🍔 EcoDine Khadniyar</header>
+
+<div class="hero">
+  <div class="hero-content">
+    <h1>Delicious Food Delivered Fast</h1>
+    <p>Fresh flavors directly to your doorstep in Khadniyar.</p>
+  </div>
+</div>
+
+<div class="heading">
+  <ul id="navbar">
+    <li><a class="active" href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="Card.html">Card</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</div>
+
+<div class="sliding-bar">
+  <div class="sliding-content">
+    <span>🚀 Free Delivery in Khadniyar on orders above ₹500!</span>
+    <span>🍕 Fresh Pizza & Burgers available till 10:00 PM</span>
+    <span>📍 Serving Khadniyar, Jalsheeri, and Drangbal</span>
+  </div>
+</div>
+
+<div class="menu">
+  <div class="food">
+    <img src="/ff1.avif">
+    <div class="food-content">
+      <h3>Fast Food</h3>
+      <p>Juicy burgers and crispy rolls crafted to satisfy your cravings on the go.</p>
+      <a href="menu.html" class="order-btn">Order Now</a>
+    </div>
+  </div>
+
+  <div class="food">
+    <img src="/stater1.avif">
+    <div class="food-content">
+      <h3>Starters</h3>
+      <p>Kickstart your appetite with crispy Samosas or steaming hot Momos.</p>
+      <a href="menu.html" class="order-btn">Order Now</a>
+    </div>
+  </div>
+
+  <div class="food">
+    <img src="/colddrink1.webp">
+    <div class="food-content">
+      <h3>Cold Drinks</h3>
+      <p>Beat the heat with chilled beverages and crunchy snacks.</p>
+      <a href="menu.html" class="order-btn">Order Now</a>
+    </div>
+  </div>
+
+  <div class="food">
+    <img src="/biryani1.jpg">
+    <div class="food-content">
+      <h3>Special Biryani</h3>
+      <p>Premium long-grain basmati rice cooked with aromatic spices and tender meat.</p>
+      <a href="menu.html" class="order-btn">Order Now</a>
+    </div>
+  </div>
+</div>
+
+<div class="footer-banner">
+  <h2>You Crave, We Deliver</h2>
+  <p>EcoDine brings hot and delicious meals right to your doorstep—fast.</p>
+  <a href="menu.html" class="cta-btn">View Full Menu</a>
+</div>
+
+</body>
+</html>
